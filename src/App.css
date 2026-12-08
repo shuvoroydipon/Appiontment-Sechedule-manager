@@ -1,0 +1,385 @@
+.app {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.app h1 {
+  text-align: center;
+  color: #4a3f8f;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* Card Component */
+.card {
+  background: #f9f9ff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 5px solid #667eea;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Task Form */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lang-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a3f8f;
+}
+
+.lang-btn {
+  padding: 5px 14px;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.lang-btn.active {
+  background: #667eea;
+  color: white;
+}
+
+.voice-hint {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Voice input */
+.voice-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voice-btn {
+  padding: 12px 16px;
+  background: #f0f0ff;
+  color: #4a3f8f;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.voice-btn.listening {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: white;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+.voice-error {
+  color: #e74c3c;
+  font-size: 12px;
+}
+
+.voice-unsupported {
+  color: #856404;
+  font-size: 12px;
+}
+
+/* Backend warning */
+.backend-warning {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffe08a;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Print button beside Delete */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.print-item-btn {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.print-item-btn:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* Sticker print area — hidden on screen, shown only when printing */
+.sticker-sheet {
+  display: none;
+}
+
+.sticker {
+  box-sizing: border-box;
+  border: 2px solid #333;
+  border-radius: 4mm;
+  padding: 3mm 4mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1mm;
+  background: white;
+  color: #111;
+}
+
+.sticker-title {
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sticker-status {
+  font-size: 11pt;
+  font-weight: 600;
+}
+
+.sticker-date {
+  font-size: 9pt;
+  color: #555;
+}
+
+/* Print: hide the app, print one sticker per page */
+@media print {
+  body {
+    background: white !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .app {
+    display: none !important;
+  }
+
+  .sticker-sheet {
+    display: block !important;
+  }
+
+  .sticker {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sticker:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+.task-form input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.task-form input:focus {
+  border-color: #667eea;
+}
+
+.task-form button {
+  padding: 12px 22px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.task-form button:hover {
+  background: #5568d3;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Filter Buttons */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.filters button {
+  padding: 8px 18px;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s;
+}
+
+.task-item:hover {
+  transform: translateX(4px);
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-left input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.task-title {
+  font-size: 16px;
+  color: #333;
+}
+
+.status {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-left: 8px;
+}
+
+.status.done {
+  background: #d4f5d4;
+  color: #2e7d32;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.delete-btn {
+  background: #ffe5e5;
+  color: #e74c3c;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Empty & Fallback */
+.empty-msg {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-style: italic;
+  background: #f9f9ff;
+  border-radius: 10px;
+}
+
+.fallback {
+  background: #fff3cd;
+  color: #856404;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stats div h3 {
+  font-size: 24px;
+  color: #4a3f8f;
+}
+
+.stats div p {
+  font-size: 13px;
+  color: #777;
+  margin-top: 4px;
+}
